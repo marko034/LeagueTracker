@@ -26,7 +26,7 @@
       <a [routerLink]="['/players', player.id]" class="player-card">
         <span class="avatar avatar--md">
           @if (player.photoUrl) {
-            <img [src]="player.photoUrl | mediaUrl" [alt]="player.firstName" />
+            <img [src]="player.photoUrl | mediaUrl:'sm'" [alt]="player.firstName"  loading="lazy"/>
           } @else {
             {{ player.firstName.charAt(0) }}{{ player.lastName.charAt(0) }}
           }
