@@ -15,4 +15,5 @@ public class MatchDto
     public string? HomeTeamLogoUrl { get; set; }
     public string? AwayTeamLogoUrl { get; set; }
     public int SeasonId { get; set; }
+    public int Round { get; set; }
 }

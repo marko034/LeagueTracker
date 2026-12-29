@@ -60,4 +60,12 @@ public class MatchesController : ControllerBase
     [HttpPost("{id}/reset")]
     public async Task<IActionResult> ResetResult(int id)
         => await _matchService.ResetResultAsync(id) ? NoContent() : NotFound();
+
+    [Authorize(Roles = "Admin")]
+    [HttpPut("{id}")]
+    public async Task<ActionResult<MatchDto>> Update(int id, UpdateMatchDto dto)
+    {
+        var updated = await _matchService.UpdateAsync(id, dto);
+        return updated is null ? NotFound() : Ok(updated);
+    }
 }

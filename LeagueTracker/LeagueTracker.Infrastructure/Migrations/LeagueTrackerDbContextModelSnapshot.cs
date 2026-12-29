@@ -164,6 +164,11 @@ namespace LeagueTracker.Infrastructure.Migrations
                     b.Property<int>("HomeTeamId")
                         .HasColumnType("int");
 
+                    b.Property<int>("Round")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(1);
+
                     b.Property<DateTime>("ScheduledAt")
                         .HasColumnType("datetime2");
 
@@ -179,7 +184,7 @@ namespace LeagueTracker.Infrastructure.Migrations
 
                     b.HasIndex("HomeTeamId");
 
-                    b.HasIndex("SeasonId");
+                    b.HasIndex("SeasonId", "Round");
 
                     b.ToTable("Matches");
                 });

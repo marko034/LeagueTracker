@@ -21,6 +21,10 @@ public class MatchService : IMatchService
     }
     public async Task<MatchDto> CreateAsync(CreateMatchDto matchDto)
     {
+        if (matchDto.Round < 1)
+        {
+            throw new BusinessRuleException("Kolo mora biti 1 ili veće.");
+        }
 
         if (matchDto.HomeTeamId == matchDto.AwayTeamId)
         {
@@ -41,7 +45,8 @@ public class MatchService : IMatchService
             HomeTeamId = matchDto.HomeTeamId,
             AwayTeamId = matchDto.AwayTeamId,
             ScheduledAt = matchDto.ScheduledAt,
-            Status = MatchStatus.Scheduled
+            Status = MatchStatus.Scheduled,
+            Round = matchDto.Round
         };
 
         _context.Matches.Add(match);
@@ -83,7 +88,8 @@ public class MatchService : IMatchService
                 Id = x.Id,
                 HomeTeamLogoUrl = x.HomeTeam.LogoUrl,
                 AwayTeamLogoUrl = x.AwayTeam.LogoUrl,
-                SeasonId = x.SeasonId
+                SeasonId = x.SeasonId,
+                Round = x.Round
             }).ToListAsync();
     }
 
@@ -105,7 +111,8 @@ public class MatchService : IMatchService
                 AwayScore = m.AwayScore,
                 HomeTeamLogoUrl = m.HomeTeam.LogoUrl,
                 AwayTeamLogoUrl = m.AwayTeam.LogoUrl,
-                SeasonId = m.SeasonId
+                SeasonId = m.SeasonId,
+                Round = m.Round
             })
             .FirstOrDefaultAsync();
     }
@@ -115,7 +122,8 @@ public class MatchService : IMatchService
         return await _context.Matches
             .AsNoTracking()
             .Where(m => m.SeasonId == seasonId)
-            .OrderBy(m => m.ScheduledAt)
+            .OrderBy(m => m.Round)
+            .ThenBy(m => m.ScheduledAt)
             .Select(m => new MatchDto
             {
                 Id = m.Id,
@@ -129,7 +137,8 @@ public class MatchService : IMatchService
                 AwayScore = m.AwayScore,
                 HomeTeamLogoUrl= m.HomeTeam.LogoUrl,
                 AwayTeamLogoUrl= m.AwayTeam.LogoUrl,
-                SeasonId = m.SeasonId
+                SeasonId = m.SeasonId,
+                Round = m.Round
             })
             .ToListAsync();
     }
@@ -150,5 +159,23 @@ public class MatchService : IMatchService
         await _context.SaveChangesAsync();
         await _matchNotifier.NotifyMatchUpdatedAsync(id, match.SeasonId);
         return true;
+    }
+
+    public async Task<MatchDto?> UpdateAsync(int id, UpdateMatchDto dto)
+    {
+        var match = await _context.Matches.FindAsync(id);
+        if (match is null) return null;
+
+        if (dto.Round < 1)
+        {
+            throw new BusinessRuleException("Kolo mora biti 1 ili veće.");
+        }
+
+        match.Round = dto.Round;
+        match.ScheduledAt = dto.ScheduledAt;
+        await _context.SaveChangesAsync();
+
+        await _matchNotifier.NotifyMatchUpdatedAsync(match.Id, match.SeasonId);
+        return await GetByIdAsync(id);
     }
 }

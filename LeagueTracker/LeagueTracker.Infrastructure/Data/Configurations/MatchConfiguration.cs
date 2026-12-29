@@ -24,5 +24,8 @@ public class MatchConfiguration : IEntityTypeConfiguration<Match>
             .WithMany()
             .HasForeignKey(m => m.AwayTeamId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        builder.Property(m => m.Round).HasDefaultValue(1);
+        builder.HasIndex(m => new { m.SeasonId, m.Round });
     }
 }

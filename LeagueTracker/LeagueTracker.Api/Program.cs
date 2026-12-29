@@ -97,6 +97,8 @@ builder.Services.AddScoped<ILeagueService, LeagueService>();
 builder.Services.AddSingleton<IFileStorage, LocalFileStorage>();
 builder.Services.AddHostedService<OrphanedUploadsCleaner>();
 builder.Services.AddScoped<IImageService, ImageService>();
+builder.Services.AddScoped<IResultsService, ResultsService>();
+builder.Services.AddScoped<IFixtureService, FixtureService>();
 
 builder.Services.AddControllers();
 

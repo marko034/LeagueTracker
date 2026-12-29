@@ -56,6 +56,8 @@ public class GameService : IGameService
             return null;
         }
 
+        EnsureOpenForResults(match);
+
         if (!isAdmin)
         {
             var user = await _userManager.FindByIdAsync(userId);
@@ -111,7 +113,18 @@ public class GameService : IGameService
 
     public async Task<GameDto> RecordGameAsync(CreateGameDto dto, string userId, bool isAdmin)
     {
-        await EnsureCanRecordAsync(dto.HomePlayer1Id, dto.HomePlayer2Id, dto.AwayPlayer1Id, dto.AwayPlayer2Id, userId, isAdmin);
+        var match = await _context.Matches.FindAsync(dto.MatchId)
+        ?? throw new BusinessRuleException("Meč ne postoji.");
+
+        EnsureOpenForResults(match);
+
+        await EnsureCanRecordAsync(
+            dto.HomePlayer1Id, dto.HomePlayer2Id, dto.AwayPlayer1Id, dto.AwayPlayer2Id, userId, isAdmin);
+
+        if (match.Status == MatchStatus.Scheduled)
+        {
+            match.Status = MatchStatus.InProgress; // prva partija otvara meč
+        }
 
         var game = new Game
         {
@@ -130,7 +143,10 @@ public class GameService : IGameService
         };
 
         _context.Games.Add(game);
-        await _context.SaveChangesAsync();
+        await _context.SaveChangesAsync(); // snima i partiju i promenu statusa
+
+        await _matchNotifier.NotifyMatchUpdatedAsync(match.Id, match.SeasonId);
+
         return MapToDto(game);
     }
 
@@ -167,5 +183,13 @@ public class GameService : IGameService
         await _matchNotifier.NotifyMatchUpdatedAsync(match.Id, match.SeasonId);
 
         return true;
+    }
+
+    private static void EnsureOpenForResults(Match match)
+    {
+        if(match.Status is MatchStatus.AwaitingVerification or MatchStatus.Verified)
+        {
+            throw new BusinessRuleException("Rezultat ovog meča je već poslat na potvrdu ili potvrđen. Izmenu može da uradi samo administrator (Poništi rezultat).");
+        }
     }
 }

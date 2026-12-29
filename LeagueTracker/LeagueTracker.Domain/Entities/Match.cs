@@ -15,6 +15,8 @@ public class Match
     public DateTime ScheduledAt { get; set; }
     public MatchStatus Status { get; set; } = MatchStatus.Scheduled;
 
+    public int Round { get; set; } = 1;
+
     public int SeasonId { get; set; }
     public Season Season { get; set; } = null!;
 

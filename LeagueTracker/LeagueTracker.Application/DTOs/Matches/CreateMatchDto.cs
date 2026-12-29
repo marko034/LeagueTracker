@@ -8,4 +8,5 @@ public class CreateMatchDto
     public int HomeTeamId { get; set; }
     public int AwayTeamId { get; set; }
     public DateTime ScheduledAt { get; set; }
+    public int Round { get; set; } = 1;
 }
