@@ -32,10 +32,6 @@ export class MatchService {
     return this.http.get<Match[]>(`${this.apiUrl}/awaiting-verification`);
   }
 
-  create(dto: { seasonId: number; homeTeamId: number; awayTeamId: number; scheduledAt: string }) {
-    return this.http.post<Match>(this.apiUrl, dto);
-  }
-
   delete(id: number) {
     return this.http.delete(`${this.apiUrl}/${id}`);
   }
@@ -46,5 +42,13 @@ export class MatchService {
 
   reset(id: number) {
     return this.http.post(`${this.apiUrl}/${id}/reset`, {});
+  }
+
+  create(dto: { seasonId: number; round: number; homeTeamId: number; awayTeamId: number; scheduledAt: string }) {
+    return this.http.post<Match>(this.apiUrl, dto);
+  }
+
+  update(id: number, dto: { round: number; scheduledAt: string }) {
+    return this.http.put<Match>(`${this.apiUrl}/${id}`, dto);
   }
 }

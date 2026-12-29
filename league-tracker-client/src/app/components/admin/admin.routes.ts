@@ -24,7 +24,8 @@ export const ADMIN_ROUTES: Routes = [
               { path: '', pathMatch: 'full', redirectTo: 'timovi' },
               { path: 'timovi', loadComponent: () => import('./season-teams/season-teams').then(m => m.SeasonTeams) },
               { path: 'sastavi', loadComponent: () => import('./season-rosters/season-rosters').then(m => m.SeasonRosters) },
-              { path: 'mecevi', loadComponent: () => import('./season-matches/season-matches').then(m => m.SeasonMatches) }
+              { path: 'mecevi', loadComponent: () => import('./season-matches/season-matches').then(m => m.SeasonMatches) },
+              { path: 'raspored', loadComponent: () => import('./season-fixtures/season-fixtures').then(m => m.SeasonFixtures) },
             ]
           }
         ]

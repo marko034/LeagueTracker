@@ -7,6 +7,7 @@
 <table>
     <thead>
         <tr>
+            <th>Kolo</th>
             <th>Datum</th>
             <th>Domaćin</th>
             <th>Gost</th>
@@ -18,6 +19,7 @@
     <tbody>
         @for(match of matches(); track match.id){
         <tr>
+            <td>{{ match.round }}</td>
             <td>{{ match.scheduledAt | date: 'dd.MM.yyyy' }}</td>
             <td>
                 <span class="row-with-avatar">

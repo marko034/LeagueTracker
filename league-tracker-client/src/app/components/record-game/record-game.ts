@@ -114,6 +114,8 @@ export class RecordGame {
           this.submitError.set(err.error?.error ?? 'Nemate pravo da unesete rezultat ove partije.');
         } else if (err.status === 401) {
           this.submitError.set('Morate biti prijavljeni.');
+        } else if (err.status === 400) {
+          this.submitError.set(err.error?.error ?? 'Podaci nisu ispravni.');
         } else {
           this.submitError.set('Greška pri čuvanju partije.');
         }
@@ -132,6 +134,8 @@ export class RecordGame {
           this.submitError.set(err.error?.error ?? 'Nemate pravo da finalizujete ovaj meč.');
         } else if (err.status === 401) {
           this.submitError.set('Morate biti prijavljeni.');
+        } else if (err.status === 400) {
+          this.submitError.set(err.error?.error ?? 'Podaci nisu ispravni.');
         } else {
           this.submitError.set('Greška pri finalizaciji meča.');
         }

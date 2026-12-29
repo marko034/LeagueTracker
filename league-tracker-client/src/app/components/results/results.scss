@@ -1,0 +1,177 @@
+.round-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.round-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  flex: 1;
+}
+
+.round-chip,
+.round-step {
+  min-width: 2.4rem;
+  padding: 0.35rem 0.6rem;
+}
+
+.round-chip--active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #15291a;
+}
+
+.result-card {
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+
+.result-card__summary {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  width: 100%;
+  padding: 1rem 1.25rem;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.result-card__summary:hover {
+  background: var(--surface-hover);
+}
+
+.team {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.team--away {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.result-score {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-strong);
+}
+
+.result-meta {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: var(--mist);
+  font-size: 0.8rem;
+}
+
+.games {
+  border-top: 1px solid var(--line);
+  padding: 0.5rem 1.25rem 1rem;
+}
+
+.game-row {
+  display: grid;
+  grid-template-columns: 3rem 1fr auto 1fr;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.game-row:last-child {
+  border-bottom: none;
+}
+
+.game-type {
+  color: var(--mist);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+.game-side a {
+  color: var(--ink);
+}
+
+.game-side--winner a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.game-side--right {
+  text-align: right;
+}
+
+.game-result {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.sep {
+  margin: 0 0.3rem;
+  color: var(--mist);
+}
+
+.set-chips {
+  grid-column: 2 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.set-chip {
+  padding: 0.1rem 0.45rem;
+  border-radius: 4px;
+  background: var(--surface-hover);
+  color: var(--mist);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.muted {
+  color: var(--mist);
+}
+
+@media (max-width: 560px) {
+  .result-card__summary {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .team,
+  .team--away {
+    justify-content: center;
+  }
+
+  .game-row {
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  .game-type,
+  .set-chips {
+    grid-column: 1 / -1;
+  }
+
+  .set-chips {
+    justify-content: center;
+  }
+}

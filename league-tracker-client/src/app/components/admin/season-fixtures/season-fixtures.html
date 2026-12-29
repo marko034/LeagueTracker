@@ -1,0 +1,74 @@
+<h3>Automatski raspored</h3>
+<p class="hint">
+  Pravi raspored „svako sa svakim“ za timove prijavljene u ovu sezonu. Prvo pregledaš šta će nastati,
+  pa tek onda potvrdiš.
+</p>
+
+<form [formGroup]="form" (ngSubmit)="showPreview()">
+  <fieldset>
+    <legend>Podešavanja</legend>
+
+    <label>
+      Početak prvog kola
+      <app-date-time-picker formControlName="startDate" />
+    </label>
+
+    <label>
+      Razmak između kola (dana)
+      <input type="number" min="1" max="60" formControlName="daysBetweenRounds" />
+    </label>
+
+    <label class="check">
+      <input type="checkbox" formControlName="doubleRoundRobin" />
+      Revanš (svaki par igra i kod kuće i u gostima)
+    </label>
+  </fieldset>
+
+  <button type="submit" [disabled]="loading()">Pregledaj raspored</button>
+</form>
+
+@if (preview(); as p) {
+  <h3 style="margin-top: 2rem;">Pregled</h3>
+
+  <p class="summary">{{ p.teamCount }} timova · {{ p.roundCount }} kola · {{ p.matchCount }} mečeva</p>
+
+  @if (p.hasPlayedMatches) {
+    <p class="warning">
+      Sezona već ima započete ili odigrane mečeve, pa se raspored ne može ponovo napraviti.
+    </p>
+  } @else if (p.existingScheduledMatches > 0) {
+    <p class="warning">
+      Sezona već ima {{ p.existingScheduledMatches }} zakazanih mečeva. Ako nastaviš, biće obrisani i zamenjeni novima.
+    </p>
+
+    <label class="check">
+      <input type="checkbox" [formControl]="replaceExisting" />
+      Zameni postojeće zakazane mečeve
+    </label>
+  }
+
+  <button type="button" [disabled]="loading() || !canGenerate()" (click)="generate()">
+    Napravi raspored
+  </button>
+
+  @for (round of p.rounds; track round.round) {
+    <section class="fixture-round">
+      <h4>
+        {{ round.round }}. kolo
+        <span>{{ round.date | date:'dd.MM.yyyy HH:mm' }}</span>
+      </h4>
+
+      @for (match of round.matches; track match.homeTeamId + '-' + match.awayTeamId) {
+        <div class="fixture-match">
+          <span>{{ match.homeTeamName }}</span>
+          <span class="fixture-match__vs">–</span>
+          <span class="fixture-match__away">{{ match.awayTeamName }}</span>
+        </div>
+      }
+
+      @if (round.byeTeamName) {
+        <p class="fixture-bye">Slobodan: {{ round.byeTeamName }}</p>
+      }
+    </section>
+  }
+}

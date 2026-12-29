@@ -11,4 +11,5 @@ export interface Match {
   homeScore: number | null;
   awayScore: number | null;
   seasonId: number;
+  round: number;
 }
