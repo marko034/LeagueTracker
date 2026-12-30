@@ -14,6 +14,6 @@ public class MatchNotifier : IMatchNotifier
     }
     public async Task NotifyMatchUpdatedAsync(int matchId, int seasonId)
     {
-        await _hubContext.Clients.Group($"season-{seasonId}").SendAsync("Match updated", new { matchId, seasonId });
+        await _hubContext.Clients.Group($"season-{seasonId}").SendAsync("MatchUpdated", new { matchId, seasonId });
     }
 }
