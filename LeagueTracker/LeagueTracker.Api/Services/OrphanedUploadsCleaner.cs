@@ -8,10 +8,10 @@ namespace LeagueTracker.Api.Services;
 public class OrphanedUploadsCleaner : BackgroundService
 {
     private static readonly TimeSpan StartupDelay = TimeSpan.FromMinutes(1);
-    private static readonly TimeSpan Interval = TimeSpan.FromMinutes(1);//TimeSpan.FromHours(6);
+    private static readonly TimeSpan Interval = TimeSpan.FromHours(6);
 
     // Slika se otprema pre nego što se zapis sačuva, pa mlađe fajlove ne diramo
-    private static readonly TimeSpan GracePeriod = TimeSpan.FromMinutes(1);// TimeSpan.FromHours(24);
+    private static readonly TimeSpan GracePeriod = TimeSpan.FromHours(24);
 
     private readonly IServiceScopeFactory _scopeFactory;
     private readonly IFileStorage _storage;
