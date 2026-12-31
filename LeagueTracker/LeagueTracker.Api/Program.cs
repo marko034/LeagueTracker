@@ -86,6 +86,7 @@ builder.Services.AddScoped<IMatchService, MatchService>();
 
 builder.Services.AddScoped<ITokenService, TokenService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IAccountApprovalService, AccountApprovalService>();
 
 builder.Services.AddScoped<IMatchNotifier, MatchNotifier>();
 

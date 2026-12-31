@@ -1,4 +1,5 @@
 ﻿
+using LeagueTracker.Application.Enums;
 using LeagueTracker.Domain.Entities;
 using LeagueTracker.Infrastructure.Identity;
 using Microsoft.AspNetCore.Identity;
@@ -55,7 +56,8 @@ public static class DbSeeder
         {
             UserName = adminEmail,
             Email = adminEmail,
-            DisplayName = "Marko admin"
+            DisplayName = "Marko admin",
+            AccountStatus = AccountStatus.Approved
         };
 
         await userManager.CreateAsync(admin, "ChangeMe123!");

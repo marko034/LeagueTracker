@@ -1,5 +1,7 @@
 ﻿
 using LeagueTracker.Application.DTOs.Auth;
+using LeagueTracker.Application.Enums;
+using LeagueTracker.Application.Exceptions;
 using LeagueTracker.Application.Interfaces;
 using LeagueTracker.Infrastructure.Data;
 using LeagueTracker.Infrastructure.Identity;
@@ -43,6 +45,15 @@ public class AuthService : IAuthService
             return null;
         }
 
+        // Status se otkriva samo kada je lozinka tačna (403 preko GlobalExceptionHandler).
+        if (user.AccountStatus != AccountStatus.Approved)
+        {
+            throw new ForbiddenOperationException(
+                user.AccountStatus == AccountStatus.Pending
+                    ? "Nalog čeka odobravanje administratora."
+                    : "Nalog je odbijen.");
+        }
+
         return await IssueTokenAsync(user);
     }
 
@@ -79,7 +90,14 @@ public class AuthService : IAuthService
             _logger.LogWarning("Refresh odbijen: token nije pronađen u bazi");
             return null;
         }
-        
+
+        if (stored.User.AccountStatus != AccountStatus.Approved)
+        {
+            _logger.LogWarning("Refresh odbijen: nalog {UserId} nije odobren (status {Status})", stored.UserId, stored.User.AccountStatus);
+            await RevokeAllAsync(stored.UserId);
+            return null;
+        }
+
         if(stored.RevokedAt is not null)
         {
             _logger.LogWarning("Refresh odbijen: token nije pronađen u bazi");
@@ -117,25 +135,19 @@ public class AuthService : IAuthService
         return result;
     }
 
-    public async Task<AuthResultDto?> RegisterAsync(RegisterDto dto)
+    public async Task<bool> RegisterAsync(RegisterDto dto)
     {
         var user = new ApplicationUser
         {
             UserName = dto.Email,
             Email = dto.Email,
             DisplayName = dto.DisplayName,
-            PlayerId = dto.PlayerId
+            AccountStatus = AccountStatus.Pending,
+            PlayerId = null
         };
 
         var result = await _userManager.CreateAsync(user, dto.Password);
-        if (!result.Succeeded)
-        {
-            return null;
-        }
-
-        await _userManager.AddToRoleAsync(user, "Competitor");
-
-        return await IssueTokenAsync(user);
+        return result.Succeeded;
     }
 
     private async Task<AuthResultDto> IssueTokenAsync(ApplicationUser user, Guid? familyId = null, DateTime? sessionStartedAt =null)

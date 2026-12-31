@@ -20,16 +20,15 @@ public class AuthController : ControllerBase
     }
 
     [HttpPost("register")]
-    public async Task<ActionResult<AuthResultDto>> Register(RegisterDto dto)
+    public async Task<IActionResult> Register(RegisterDto dto)
     {
-        var result = await _authService.RegisterAsync(dto);
-        if (result is null)
+        var success = await _authService.RegisterAsync(dto);
+        if (!success)
         {
             return BadRequest("Registracija nije uspela.");
         }
 
-        SetRefreshCookie(result);
-        return Ok(result);
+        return Ok("Zahtev za registraciju čeka odobravanje administratora.");
     }
 
     [HttpPost("login")]

@@ -123,6 +123,11 @@ public class PlayerService : IPlayerService
             g.HomePlayer1Id == id || g.HomePlayer2Id == id ||
             g.AwayPlayer1Id == id || g.AwayPlayer2Id ==id);
 
+        if (await _context.Users.AnyAsync(u => u.PlayerId == id))
+        {
+            throw new BusinessRuleException("Igrač je vezan za korisnički nalog i ne može biti obrisan.");
+        }
+
         if (hasGames || await _context.PlayerRegistrations.AnyAsync(r => r.PlayerId == id))
         {
             throw new BusinessRuleException("Igrač ima prijave u sezonama ili odigrane partije i ne može biti obrisan.");
