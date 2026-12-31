@@ -1,6 +1,7 @@
 ﻿
 using LeagueTracker.Application.DTOs.Sports;
 using LeagueTracker.Application.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace LeagueTracker.Api.Controllers;
@@ -30,6 +31,7 @@ public class SportsController : ControllerBase
         return sport is null ? NotFound() : Ok(sport);
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpPost]
     public async Task<ActionResult<CreateSportDto>> Create(CreateSportDto createSportDto)
     {
@@ -37,6 +39,7 @@ public class SportsController : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id = createdSport.Id }, createdSport);
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpDelete("{id}")]
     public async Task<IActionResult> Delete(int id)
     {

@@ -33,6 +33,7 @@ public class MatchesController : ControllerBase
         return match is null ? NotFound() : Ok(match);
     }
 
+    [Authorize(Roles = "Admin")]
     [HttpPost]
     public async Task<ActionResult<MatchDto>> Create(CreateMatchDto dto)
     {
