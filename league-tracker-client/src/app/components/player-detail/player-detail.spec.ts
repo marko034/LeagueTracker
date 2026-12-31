@@ -13,6 +13,7 @@ describe('PlayerDetail', () => {
 
     fixture = TestBed.createComponent(PlayerDetail);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('id', 1);
     await fixture.whenStable();
   });
 

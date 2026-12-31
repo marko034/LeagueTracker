@@ -13,6 +13,7 @@ describe('SeasonFixtures', () => {
 
     fixture = TestBed.createComponent(SeasonFixtures);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('seasonId', 1);
     await fixture.whenStable();
   });
 

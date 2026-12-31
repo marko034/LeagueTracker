@@ -13,6 +13,8 @@ describe('StatDonutChart', () => {
 
     fixture = TestBed.createComponent(StatDonutChart);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('value', 1);
+    fixture.componentRef.setInput('total', 2);
     await fixture.whenStable();
   });
 

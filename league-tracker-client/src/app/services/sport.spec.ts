@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { Sport } from './sport';
+import { SportService } from './sport';
 
-describe('Sport', () => {
-  let service: Sport;
+describe('SportService', () => {
+  let service: SportService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(Sport);
+    service = TestBed.inject(SportService);
   });
 
   it('should be created', () => {

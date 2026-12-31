@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { AdminFeedback } from './admin-feedback';
+import { AdminFeedbackService } from './admin-feedback';
 
-describe('AdminFeedback', () => {
-  let service: AdminFeedback;
+describe('AdminFeedbackService', () => {
+  let service: AdminFeedbackService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(AdminFeedback);
+    service = TestBed.inject(AdminFeedbackService);
   });
 
   it('should be created', () => {
